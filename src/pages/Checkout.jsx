@@ -2,7 +2,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
-const Checkout = ({ cart, totalAmount, clearCart }) => {
+const Checkout = ({
+  cart,
+  totalAmount,
+  clearCart,
+  updateQuantity,
+}) => {
 
   const [message, setMessage] = useState("");
   const [coupon, setCoupon] = useState("");
@@ -13,90 +18,24 @@ const Checkout = ({ cart, totalAmount, clearCart }) => {
 
 
   const increaseQty = (id) => {
+  const item = cart.find((item) => item._id === id);
 
-    const updatedCart = cart.map((item)=>{
+  if (item) {
+    updateQuantity(id, item.quantity + 1);
+  }
+};
 
-      if(item._id === id){
+const decreaseQty = (id) => {
+  const item = cart.find((item) => item._id === id);
 
-        return {
-          ...item,
-          quantity:item.quantity + 1
-        };
+  if (item) {
+    updateQuantity(id, item.quantity - 1);
+  }
+};
 
-      }
-
-      return item;
-
-    });
-
-
-    localStorage.setItem(
-      "bm_cart",
-      JSON.stringify(updatedCart)
-    );
-
-    window.location.reload();
-
-  };
-
-
-
-
-  const decreaseQty = (id)=>{
-
-
-    const updatedCart = cart.map((item)=>{
-
-
-      if(item._id === id && item.quantity > 1){
-
-        return {
-          ...item,
-          quantity:item.quantity - 1
-        };
-
-      }
-
-
-      return item;
-
-
-    });
-
-
-    localStorage.setItem(
-      "bm_cart",
-      JSON.stringify(updatedCart)
-    );
-
-
-    window.location.reload();
-
-
-  };
-
-
-
-
-  const removeItem = (id)=>{
-
-
-    const updatedCart = cart.filter(
-      item=>item._id !== id
-    );
-
-
-    localStorage.setItem(
-      "bm_cart",
-      JSON.stringify(updatedCart)
-    );
-
-
-    window.location.reload();
-
-
-  };
-
+const removeItem = (id) => {
+  updateQuantity(id, 0);
+};
 
 
 
